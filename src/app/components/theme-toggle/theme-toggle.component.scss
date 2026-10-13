@@ -1,0 +1,12 @@
+.toggle-wrapper {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 16px);
+  right: 16px;
+  z-index: 1000;
+}
+
+ion-toggle {
+  --handle-background: var(--ion-color-primary);
+  --background: var(--ion-color-medium);
+  --background-checked: var(--ion-color-light);
+}

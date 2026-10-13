@@ -1,0 +1,11 @@
+{
+  "name": "Vinyl Library",
+  "short_name": "Vinyl",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    { "src": "icon/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon/icon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

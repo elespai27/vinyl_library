@@ -1,0 +1,50 @@
+
+.register-logo {
+  width: 160px;
+  margin: 0 auto 1rem;
+  display: block;
+  color: var(--vinyl-lavender);
+}
+
+.custom-input-group {
+  width: 100%;
+  position: relative;
+  margin-bottom: 1rem;
+}
+form {
+  margin-top: 1rem;
+}
+.icon-eye-btn {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--vinyl-red);
+  font-size: 1.3em;
+  cursor: pointer;
+  z-index: 2;
+}
+.form-error {
+  margin: 6px 0 12px;
+  color: #d64545;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+@media (min-width: 768px) {
+  .register-page {
+    flex-direction: row;
+    margin: auto;
+    max-width: 1000px;
+    gap: 3rem;
+  }
+  .top-register,
+  form {
+    width: 50%;
+  }
+  .register-logo {
+    margin-bottom: 2rem;
+  }
+}
+

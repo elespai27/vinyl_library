@@ -1,0 +1,113 @@
+{
+  "project_info": {
+    "project_number": "91528022194",
+    "project_id": "vinyl-library-7b7c5",
+    "storage_bucket": "vinyl-library-7b7c5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91528022194:android:128a3f756aa825cfe6a1ab",
+        "android_client_info": {
+          "package_name": "com.uveamor.vinyllibrary"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "91528022194-dh65rsfpblci82jqa46sh4gron88312c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.uveamor.vinyllibrary",
+            "certificate_hash": "4f821e68c8877f7b205b1bd6cd6817eedaa5bc9b"
+          }
+        },
+        {
+          "client_id": "91528022194-vion4dm1jcn3s87m2bkt683r9p0e7fk5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHvZ4AcdzAsMcpN0pQx13mwTMHWmFSfHM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "91528022194-vion4dm1jcn3s87m2bkt683r9p0e7fk5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91528022194:android:9e8b33c0fc1666f6e6a1ab",
+        "android_client_info": {
+          "package_name": "com.vinyllibrary.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "91528022194-vion4dm1jcn3s87m2bkt683r9p0e7fk5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHvZ4AcdzAsMcpN0pQx13mwTMHWmFSfHM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "91528022194-vion4dm1jcn3s87m2bkt683r9p0e7fk5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91528022194:android:45ff9dc052ccefd7e6a1ab",
+        "android_client_info": {
+          "package_name": "io.ionic.starter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "91528022194-e56k9k0gn08otkuptedm6ldehge03piu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.ionic.starter",
+            "certificate_hash": "4f821e68c8877f7b205b1bd6cd6817eedaa5bc9b"
+          }
+        },
+        {
+          "client_id": "91528022194-vion4dm1jcn3s87m2bkt683r9p0e7fk5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHvZ4AcdzAsMcpN0pQx13mwTMHWmFSfHM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "91528022194-vion4dm1jcn3s87m2bkt683r9p0e7fk5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,138 @@
+<ion-header>
+  <ion-toolbar translucent="false">
+    <ion-title>Vinyl detail</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="detail-shell">
+    <div *ngIf="loading" class="ion-text-center ion-padding">
+      Loading vinyl...
+    </div>
+
+    <div *ngIf="error" class="ion-text-center ion-padding">
+      {{ error }}
+    </div>
+
+    <ng-container *ngIf="vinyl && !loading">
+      <ion-card>
+        <img
+          [src]="vinyl.coverUrl && vinyl.coverUrl.startsWith('http') ? vinyl.coverUrl : 'assets/img/logored.svg'"
+          [alt]="vinyl.title || 'Vinyl cover'"
+        />
+
+        <ion-card-header>
+          <ion-card-title>{{ vinyl.title }}</ion-card-title>
+          <ion-card-subtitle>{{ vinyl.artist }}</ion-card-subtitle>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="vinyl-metadata">
+            <span *ngIf="vinyl.year" class="metadata-item">
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ vinyl.year }}
+            </span>
+
+            <span *ngIf="vinyl.format" class="metadata-item">
+              <ion-icon name="disc-outline"></ion-icon>
+              {{ vinyl.format }}
+            </span>
+
+            <span *ngIf="vinyl.label" class="metadata-item">
+              <ion-icon name="library-outline"></ion-icon>
+              {{ vinyl.label }}
+            </span>
+
+            <!-- <span *ngIf="vinyl.genre" class="metadata-item">
+              <ion-icon name="musical-notes-outline"></ion-icon>
+              {{ vinyl.genre }}
+            </span> -->
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card
+        *ngIf="
+          vinyl.mediaCondition ||
+          vinyl.estimatedValue ||
+          vinyl.marketLowestPrice ||
+          vinyl.marketNumForSale !== null ||
+          vinyl.marketNumForSale !== undefined ||
+          vinyl.marketWant !== null ||
+          vinyl.marketWant !== undefined ||
+          vinyl.marketHave !== null ||
+          vinyl.marketHave !== undefined ||
+          vinyl.marketPulse ||
+          vinyl.priceUpdatedAt
+        "
+      >
+        <ion-card-header>
+          <ion-card-subtitle>Collection & market</ion-card-subtitle>
+          <ion-card-title>Valuation details</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p *ngIf="vinyl.mediaCondition">
+            <strong>Media condition:</strong> {{ vinyl.mediaCondition }}
+          </p>
+
+          <p *ngIf="vinyl.estimatedValue">
+            <strong>Estimated value:</strong>
+            {{ vinyl.estimatedValue }} {{ vinyl.currency || '' }}
+          </p>
+
+          <p *ngIf="vinyl.marketLowestPrice">
+            <strong>Lowest market price:</strong>
+            {{ vinyl.marketLowestPrice }} {{ vinyl.currency || '' }}
+          </p>
+
+          <p *ngIf="vinyl.marketNumForSale !== null && vinyl.marketNumForSale !== undefined">
+            <strong>Copies for sale:</strong> {{ vinyl.marketNumForSale }}
+          </p>
+
+          <p *ngIf="vinyl.marketWant !== null && vinyl.marketWant !== undefined">
+            <strong>Want:</strong> {{ vinyl.marketWant }}
+          </p>
+
+          <p *ngIf="vinyl.marketHave !== null && vinyl.marketHave !== undefined">
+            <strong>Have:</strong> {{ vinyl.marketHave }}
+          </p>
+
+          <p *ngIf="vinyl.marketPulse">
+            <strong>Market pulse:</strong> {{ vinyl.marketPulse }}
+          </p>
+
+          <p *ngIf="vinyl.priceUpdatedAt">
+            <strong>Last update:</strong> {{ vinyl.priceUpdatedAt | date:'medium' }}
+          </p>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- <ion-card *ngIf="vinyl.genre">
+        <ion-card-header>
+          <ion-card-subtitle>Genres</ion-card-subtitle>
+          <ion-card-title>Genre chart</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <app-genre-pie-chart [genres]="vinyl.genre || ''"></app-genre-pie-chart>
+        </ion-card-content>
+      </ion-card> -->
+
+      <div class="vinyl-actions ion-padding">
+        <ion-button expand="block" (click)="editVinyl()">Edit vinyl</ion-button>
+
+        <ion-button
+          expand="block"
+          color="danger"
+          fill="outline"
+          (click)="deleteVinyl()"
+        >
+          Delete vinyl
+        </ion-button>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>
+
+<app-footer-nav></app-footer-nav>

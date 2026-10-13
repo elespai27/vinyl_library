@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar translucent="false">
+    <ion-title>My collection</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="filterVinyls()"
+      placeholder="Search Artist or title..."
+      animated="true"
+      debounce="300"
+    >
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="loading" class="ion-text-center ion-padding">
+    Loading collection...
+  </div>
+  <div *ngIf="error" class="ion-text-center ion-padding">{{ error }}</div>
+
+  <ion-card *ngIf="!loading && !error">
+    <ion-card-header>
+      <ion-card-subtitle>Collection value</ion-card-subtitle>
+      <ion-card-title>
+        {{ totalCollectionValue | number:'1.2-2' }} {{ collectionCurrency }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>Valued records: {{ valuedVinylsCount }}</p>
+      <p>Without valuation: {{ unvaluedVinylsCount }}</p>
+      <p *ngIf="unvaluedVinylsCount > 0">
+        Total calculated with available market data only.
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-grid *ngIf="filteredVinyls.length">
+    <ion-row>
+      <ion-col
+        size="12"
+        size-md="6"
+        size-lg="4"
+        *ngFor="let vinyl of filteredVinyls"
+      >
+        <ion-card button (click)="goToVinylDetail(vinyl.id)">
+          <img
+            [src]="vinyl.coverUrl || 'assets/img/logo.png'"
+            [alt]="vinyl.title"
+          />
+
+          <ion-card-header>
+            <ion-card-title>{{ vinyl.title }}</ion-card-title>
+            <ion-card-subtitle>{{ vinyl.artist }}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <div class="vinyl-metadata">
+              <span *ngIf="vinyl.year" class="metadata-item">
+                <ion-icon name="calendar-outline"></ion-icon>
+                {{ vinyl.year }}
+              </span>
+              <span *ngIf="vinyl.genre" class="metadata-item">
+                <ion-icon name="musical-notes-outline"></ion-icon>
+                {{ vinyl.genre }}
+              </span>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div
+    *ngIf="!loading && filteredVinyls.length === 0"
+    class="ion-text-center ion-padding"
+  >
+    <p>Vinyls do not exist</p>
+  </div>
+</ion-content>
+<app-footer-nav></app-footer-nav>

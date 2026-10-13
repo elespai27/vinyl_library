@@ -1,0 +1,45 @@
+
+ion-content {
+  --padding-bottom: calc(env(safe-area-inset-bottom) + 80px);
+}
+
+.vinyl-form-logo {
+  width: 160px;
+  margin: 0 auto 1rem;
+  display: block;
+}
+
+.custom-input-group {
+  width: 100%;
+  position: relative;
+  margin-bottom: 1rem;
+}
+form {
+  margin-top: 1rem;
+}
+.cover-preview {
+  width: 160px;
+  height: auto;
+  margin: 1rem auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+@media (min-width: 768px) {
+  .vinyl-form-page {
+    flex-direction: row;
+    margin: auto;
+    max-width: 1000px;
+    gap: 3rem;
+  }
+  .top-vinyl-form,
+  form {
+    width: 50%;
+  }
+
+  .vinyl-form-logo {
+    margin-bottom: 2rem;
+  }
+}
+

@@ -1,0 +1,80 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+:root {
+  --vinyl-pink: #ff0cf7;
+  --vinyl-lavender: #9eaaff;
+  --vinyl-cyan: #00fff6;
+  --vinyl-green: #4cd159;
+  --vinyl-purple: #4f21ff;
+  --vinyl-violet: #f2c2ff;
+  --vinyl-white: #ffffff;
+  --vinyl-navy: #000c72;
+  --vinyl-yellow: #ebf500;
+  --vinyl-red: #ff3157;
+  --vinyl-gray: #707070;
+
+  // Paleta principal
+  --ion-color-primary: var(--vinyl-gray);
+  --ion-color-secondary: var(--vinyl-lavender);
+  --ion-color-tertiary: var(--vinyl-cyan);
+  --ion-color-quaternary: var(--vinyl-pink);
+  --ion-color-quinary: var(--vinyl-violet);
+
+  // Backgrounds y acentos
+  --background-color: var(--vinyl-white);
+  --accent-color: var(--vinyl-yellow);
+
+  // Textos
+  --text-color-main: #000c72;
+  --text-color-secondary: #707070;
+  --text-color-accent: var(--vinyl-pink);
+
+  // Errores
+  --error-color: var(--vinyl-red);
+  // Familias tipográficas
+  --font-family-main: "Komet", sans-serif;
+
+  // Tamaños básicos
+  --font-size-login-title: 40px;
+  --font-size-login-paragraph: 18px;
+  --font-size-login-label: 20px;
+  --font-size-profile-hello: 40px;
+  --font-size-profile-name: 40px;
+
+  // Peso de fuente
+  --font-weight-light: 300;
+  --font-weight-heavy: 800;
+
+  // Breakpoints
+  --sm: 640px;
+  --md: 768px;
+}
+.ion-palette-dark {
+  /* Colores base invertidos */
+  --vinyl-white: #1f2121;
+  --vinyl-navy: #f5f5f5;
+  --vinyl-gray: #a7a9a9;
+
+  /* Backgrounds y acentos */
+  --background-color: #1f2121;
+  --accent-color: var(--vinyl-yellow);
+
+  /* Textos */
+  --text-color-main: #f5f5f5;
+  --text-color-secondary: #a7a9a9;
+  --text-color-accent: var(--vinyl-pink);
+
+  /* Colores vibrantes (se mantienen) */
+  --vinyl-pink: #ff0cf7;
+  --vinyl-lavender: #9eaaff;
+  --vinyl-cyan: #00fff6;
+  --vinyl-green: #4cd159;
+  --vinyl-purple: #4f21ff;
+  --vinyl-violet: #f2c2ff;
+  --vinyl-yellow: #ebf500;
+  --vinyl-red: #ff3157;
+
+  /* Ionic variables (importantes) */
+  --ion-background-color: #1f2121;
+  --ion-text-color: #f5f5f5;
+}

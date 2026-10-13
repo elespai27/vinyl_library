@@ -1,0 +1,154 @@
+<ion-content>
+  <div class="container register-page">
+    <div class="top-register">
+      <img
+        src="assets/img/logored.svg"
+        alt="Vinyl Library logo"
+        class="register-logo"
+      />
+      <p class="register-paragraph">
+        Join Vinyl Library today and start organizing, exploring, and tracking
+        your entire vinyl collection with ease.
+      </p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="registerUser()">
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="username"
+          class="custom-input"
+          placeholder="Username"
+        />
+      </div>
+      <p
+        class="form-error"
+        *ngIf="(username?.touched || submitted) && username?.errors?.['required']"
+      >
+        Username is required.
+      </p>
+
+      <div class="custom-input-group">
+        <input
+          type="email"
+          formControlName="email"
+          class="custom-input"
+          placeholder="Email"
+        />
+      </div>
+      <p
+        class="form-error"
+        *ngIf="(email?.touched || submitted) && email?.errors?.['required']"
+      >
+        Email is required.
+      </p>
+      <p
+        class="form-error"
+        *ngIf="(email?.touched || submitted) && email?.errors?.['email']"
+      >
+        Please enter a valid email.
+      </p>
+
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="geolocation"
+          class="custom-input"
+          placeholder="City"
+        />
+      </div>
+      <p
+        class="form-error"
+        *ngIf="(geolocation?.touched || submitted) && geolocation?.errors?.['required']"
+      >
+        City is required.
+      </p>
+
+      <div class="custom-input-group">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          class="custom-input"
+          placeholder="Password"
+        />
+        <button
+          type="button"
+          class="icon-eye-btn"
+          (click)="showPassword = !showPassword"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+        >
+          <ion-icon
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            aria-hidden="true"
+          ></ion-icon>
+        </button>
+      </div>
+      <p
+        class="form-error"
+        *ngIf="(password?.touched || submitted) && password?.errors?.['required']"
+      >
+        Password is required.
+      </p>
+      <p
+        class="form-error"
+        *ngIf="(password?.touched || submitted) && password?.errors?.['minlength']"
+      >
+        Password must be at least 6 characters.
+      </p>
+
+      <div class="custom-input-group">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="repeatPassword"
+          class="custom-input"
+          placeholder="Repeat Password"
+        />
+        <button
+          type="button"
+          class="icon-eye-btn"
+          (click)="showPassword = !showPassword"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+        >
+          <ion-icon
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            aria-hidden="true"
+          ></ion-icon>
+        </button>
+      </div>
+      <p
+        class="form-error"
+        *ngIf="(repeatPassword?.touched || submitted) && repeatPassword?.errors?.['required']"
+      >
+        Please repeat your password.
+      </p>
+
+      <p
+        class="form-error"
+        *ngIf="(repeatPassword?.touched || submitted) && registerForm.errors?.['mismatch']"
+      >
+        Passwords do not match.
+      </p>
+
+      <p class="form-error" *ngIf="registerError">{{ registerError }}</p>
+
+      <button
+        class="btn"
+        type="submit"
+        [disabled]="isSubmitting"
+        [attr.aria-busy]="isSubmitting"
+      >
+        {{ isSubmitting ? 'Registering...' : 'Register' }}
+      </button>
+      <p class="form-info" *ngIf="isSubmitting">Creating your account...</p>
+
+      <button
+        class="btn"
+        type="button"
+        [routerLink]="['/login']"
+        [disabled]="isSubmitting"
+      >
+        Back to Login
+      </button>
+    </form>
+  </div>
+</ion-content>

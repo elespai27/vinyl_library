@@ -1,0 +1,158 @@
+<ion-content>
+  <div class="container vinyl-form-page">
+    <div class="top-vinyl-form">
+      <img
+        src="assets/img/logored.svg"
+        alt="Vinyl Library logo"
+        class="vinyl-form-logo"
+      />
+      <p class="vinyl-form-paragraph">
+        Add a new vinyl record to your collection. Enter the details manually or
+        scan a barcode for faster input.
+      </p>
+    </div>
+
+    <!-- ✅ Agregar #formDir para acceder al FormGroupDirective -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" #formDir="ngForm">
+      <!-- Campo Title -->
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="title"
+          class="custom-input"
+          placeholder="Title *"
+        />
+        <div
+          *ngIf="form.get('title')?.invalid && form.get('title')?.touched"
+          class="error-message"
+        >
+          Title is required
+        </div>
+      </div>
+
+      <!-- Campo Artist -->
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="artist"
+          class="custom-input"
+          placeholder="Artist *"
+        />
+        <div
+          *ngIf="form.get('artist')?.invalid && form.get('artist')?.touched"
+          class="error-message"
+        >
+          Artist is required
+        </div>
+      </div>
+
+      <!-- Campo Year -->
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="year"
+          class="custom-input"
+          placeholder="Year"
+        />
+      </div>
+
+      <!-- Campo Label -->
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="label"
+          class="custom-input"
+          placeholder="Label"
+        />
+      </div>
+
+      <!-- Campo Genre -->
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="genre"
+          class="custom-input"
+          placeholder="Genre"
+        />
+      </div>
+
+      <!-- Campo Format -->
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="format"
+          class="custom-input"
+          placeholder="Format"
+        />
+      </div>
+      <!-- Campo Media Condition -->
+      <div class="custom-input-group">
+        <select formControlName="mediaCondition" class="custom-input">
+          <option value="">Media condition</option>
+          <option value="M">Mint (M)</option>
+          <option value="NM">Near Mint (NM)</option>
+          <option value="VG+">Very Good Plus (VG+)</option>
+          <option value="VG">Very Good (VG)</option>
+          <option value="G+">Good Plus (G+)</option>
+          <option value="G">Good (G)</option>
+          <option value="F">Fair (F)</option>
+          <option value="P">Poor (P)</option>
+        </select>
+      </div>
+
+      <!-- Cover image status -->
+      <div class="custom-input-group cover-status-group">
+        <div class="cover-status" *ngIf="!form.get('coverUrl')?.value">
+          <ion-icon name="image-outline"></ion-icon>
+          <span>No cover image added</span>
+        </div>
+
+        <div
+          class="cover-status cover-status--added"
+          *ngIf="form.get('coverUrl')?.value"
+        >
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          <span>Cover image added</span>
+        </div>
+      </div>
+
+      <input type="hidden" formControlName="coverUrl" />
+
+      <!-- Preview de la imagen -->
+      <div class="cover-preview" *ngIf="form.get('coverUrl')?.value">
+        <img
+          [src]="form.get('coverUrl')?.value"
+          (error)="$event.target.src='https://placehold.co/300x300/gray/white?text=No+Cover'"
+          alt="Vinyl Cover"
+        />
+      </div>
+
+      <!-- Botón CoverUrl -->
+      <button
+        type="button"
+        class="btn"
+        (click)="pickCoverImage()"
+        [disabled]="isUploadingImage"
+      >
+        <span *ngIf="!isUploadingImage">Take Photo / Select Cover</span>
+        <span *ngIf="isUploadingImage">Uploading...</span>
+      </button>
+
+      <!-- Botón Scan Barcode -->
+      <button type="button" class="btn" (click)="scanBarcode()">
+        Scan Barcode
+      </button>
+
+      <!-- Botón Submit -->
+      <button
+        class="btn"
+        type="submit"
+        [disabled]="form.invalid || isUploadingImage"
+      >
+        {{ editingId ? 'Update Vinyl' : 'Save Vinyl' }}
+      </button>
+    </form>
+  </div>
+</ion-content>
+
+<app-footer-nav></app-footer-nav>

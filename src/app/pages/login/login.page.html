@@ -1,0 +1,83 @@
+<ion-content>
+  <div class="container login-page">
+    <div class="top-login">
+      <img
+        src="assets/img/logored.svg"
+        alt="Vinyl Library logo"
+        class="login-logo"
+      />
+      <h1 class="login-title">VINYL<br />LIBRARY</h1>
+      <p class="login-paragraph">
+        Organize, explore, and track your entire vinyl collection with ease.
+        Discover new records, filter by artist and enjoy your music archive—all
+        in one place.
+      </p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="custom-input-group">
+        <input
+          type="email"
+          formControlName="email"
+          class="custom-input"
+          placeholder="Email"
+        />
+      </div>
+
+      <p class="form-error" *ngIf="(email?.touched || submitted) && email?.errors?.['required']">
+        Email is required.
+      </p>
+
+      <p class="form-error" *ngIf="(email?.touched || submitted) && email?.errors?.['email']">
+        Please enter a valid email.
+      </p>
+
+      <div class="custom-input-group">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          class="custom-input"
+          placeholder="Password"
+        />
+        <button
+          type="button"
+          class="icon-eye-btn"
+          (click)="showPassword = !showPassword"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+        >
+          <ion-icon
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            aria-hidden="true"
+          ></ion-icon>
+        </button>
+      </div>
+
+      <p class="form-error" *ngIf="(password?.touched || submitted) && password?.errors?.['required']">
+        Password is required.
+      </p>
+
+      <p class="form-error" *ngIf="(password?.touched || submitted) && password?.errors?.['minlength']">
+        Password must be at least 6 characters.
+      </p>
+
+      <p class="form-error" *ngIf="loginError">
+        {{ loginError }}
+      </p>
+
+      <button class="btn" type="submit">Login</button>
+
+      <button class="btn" type="button" [routerLink]="['/register']">
+        Sign up
+      </button>
+
+      <ion-button
+        fill="outline"
+        shape="round"
+        class="forgot-password-btn"
+        (click)="openResetPasswordPrompt()"
+      >
+        reset your password
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

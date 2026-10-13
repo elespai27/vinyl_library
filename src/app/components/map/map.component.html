@@ -1,0 +1,14 @@
+<google-map
+  height="500px"
+  width="100%"
+  [center]="center"
+  [zoom]="zoom"
+  [options]="mapOptions"
+>
+  <map-marker
+    *ngFor="let marker of markers; let i = index"
+    [position]="marker"
+    [options]="markerOptions"
+  >
+  </map-marker>
+</google-map>

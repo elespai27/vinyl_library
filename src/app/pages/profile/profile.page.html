@@ -1,0 +1,75 @@
+<ion-content>
+  <div class="container profile-page">
+    <div class="top-avatar">
+      <ng-container *ngIf="!userAvatar; else image">
+        <ion-icon name="camera" class="avatar-icon"></ion-icon>
+      </ng-container>
+      <ng-template #image>
+        <img [src]="userAvatar || defaultAvatar" class="avatar-img" />
+      </ng-template>
+      <button class="btn" (click)="changeAvatar()">Update</button>
+    </div>
+
+    <div class="profile-notice" *ngIf="profileNotice">{{ profileNotice }}</div>
+
+    <form [formGroup]="profileForm">
+      <div class="custom-input-group">
+        <!-- Username input -->
+        <input
+          type="text"
+          formControlName="username"
+          class="custom-input"
+          placeholder="Username"
+        />
+      </div>
+      <!-- Email input -->
+      <div class="custom-input-group">
+        <input
+          type="email"
+          formControlName="email"
+          class="custom-input"
+          placeholder="Email"
+          readonly
+        />
+      </div>
+      <div class="custom-input-group">
+        <input
+          type="text"
+          formControlName="geolocation"
+          class="custom-input"
+          placeholder="City"
+        />
+      </div>
+      <button
+        type="button"
+        class="btn"
+        (click)="updateProfile()"
+        [disabled]="profileForm.invalid"
+      >
+        Edit Profile
+      </button>
+
+      <button type="button" class="btn btn-logout" (click)="logout()">
+        Logout
+      </button>
+      
+      <div class="ion-btn-actions">
+        @if (isWebPushSupported) {
+        <ion-button fill="outline" shape="round" (click)="enableWebPush()">
+          Enable Web Push Notifications
+        </ion-button>
+        }
+
+        <ion-button
+          fill="outline"
+          shape="round"
+          *ngIf="userId"
+          (click)="deleteProfile()"
+        >
+          Delete Profile
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>
+<app-footer-nav></app-footer-nav>

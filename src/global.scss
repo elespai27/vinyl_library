@@ -1,0 +1,157 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+.login-title {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-login-title);
+  font-weight: var(--font-weight-heavy);
+  color: var(--vinyl-red);
+  text-align: center;
+  text-shadow: 1px 1px 2px #dfdfdf;
+}
+
+.login-paragraph,
+.register-paragraph,
+.vinyl-form-paragraph {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-login-paragraph);
+  font-weight: var(--font-weight-light);
+  color: var(--vinyl-red);
+  text-align: center;
+}
+
+.form-label {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-login-label);
+  font-weight: var(--font-weight-light);
+  color: var(--text-color-main);
+}
+
+.profile-hello,
+.maps-title {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-profile-hello);
+  font-weight: var(--font-weight-heavy);
+  color: var(--vinyl-red);
+  text-align: center;
+}
+
+.profile-name {
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-profile-name);
+  font-weight: var(--font-weight-light);
+  color: var(--text-color-main);
+}
+
+.custom-input {
+  width: 100%;
+  border: 2px solid var(--vinyl-red);
+  background: transparent;
+  border-radius: 28px;
+  outline: none;
+  padding: 0.9rem 1rem;
+  font-size: 1.15rem;
+  color: var(--vinyl-red);
+  font-family: var(--font-family-main);
+}
+
+.custom-input::placeholder {
+  color: var(--vinyl-red);
+  opacity: 1;
+}
+.btn {
+  width: 100%;
+  border-radius: 28px;
+  border: 2px solid var(--vinyl-red);
+  background: transparent;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  font-family: var(--font-family-main);
+  color: var(--vinyl-red);
+  font-weight: 600;
+  padding: 0.9rem 0;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover {
+  background-color: var(--vinyl-red);
+  color: var(--vinyl-white);
+}
+
+.btn:disabled,
+.btn:hover:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: initial;
+  color: var(--vinyl-red);
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+  min-height: 100vh;
+  background: var(--background-color);
+}
+.ion-palette-dark {
+
+  /* Inputs en dark mode */
+  .custom-input {
+    color: var(--vinyl-red);
+    border-color: var(--vinyl-red);
+
+    &::placeholder {
+      color: var(--vinyl-red);
+    }
+  }
+
+  /* Labels y nombres en dark mode */
+  .form-label,
+  .profile-name {
+    color: var(--vinyl-red);
+  }
+
+  /* Botones en dark mode */
+  .btn {
+    color: var(--vinyl-red);
+    border-color: var(--vinyl-red);
+
+    &:hover:not(:disabled) {
+      background-color: var(--vinyl-red);
+      color: #1f2121;
+    }
+  }
+}

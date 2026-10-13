@@ -1,0 +1,47 @@
+<div class="bottom-nav">
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="ion-justify-content-around">
+        <ion-col size="2">
+          <ion-button fill="clear" [routerLink]="['/gif']" routerLinkActive="active">
+            <div class="nav-item">
+              <ion-icon name="home-outline"></ion-icon>
+            </div>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="2">
+          <ion-button fill="clear" [routerLink]="['/users-locations']" routerLinkActive="active">
+            <div class="nav-item">
+              <ion-icon name="search-outline"></ion-icon>
+            </div>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="2">
+          <ion-button fill="clear" [routerLink]="['/collection']" class="vinyl-btn" routerLinkActive="active">
+            <div class="nav-item">
+              <ion-icon name="ellipse" class="vinyl-icon"></ion-icon>
+            </div>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="2">
+          <ion-button fill="clear" [routerLink]="['/profile']" routerLinkActive="active">
+            <div class="nav-item">
+              <ion-icon name="person-outline"></ion-icon>
+            </div>
+          </ion-button>
+        </ion-col>
+
+        <ion-col size="2">
+          <ion-button fill="clear" [routerLink]="['/vinyl-form']" routerLinkActive="active">
+            <div class="nav-item">
+              <ion-icon name="add-outline"></ion-icon>
+            </div>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</div>

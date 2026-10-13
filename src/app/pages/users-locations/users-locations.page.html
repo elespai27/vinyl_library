@@ -1,0 +1,19 @@
+<ion-header [translucent]="true">
+  <ion-toolbar translucent="false">
+    <ion-title class="maps-title">Your location</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="usersWithLocation.length === 0" class="no-locations">
+    <p>No user locations available.</p>
+  </div>
+  <div *ngIf="usersWithLocation.length > 0" class="map-container">
+    <app-map
+  [userLocations]="usersWithLocation"
+  [currentUserId]="currentUserId">
+</app-map>
+  </div>
+</ion-content>
+
+<app-footer-nav></app-footer-nav>

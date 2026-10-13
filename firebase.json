@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "site": "vinyl-library-7b7c5",
+    "public": "www",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "/assets/manifest.webmanifest",
+        "destination": "/assets/manifest.webmanifest"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
