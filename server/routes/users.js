@@ -52,10 +52,33 @@ router.post("/", async (req, res) => {
     }
 
     // Create user document in Firestore
+    // const userData = {
+    //   email,
+    //   username,
+    //   profileImage: profileImage || "",
+    //   createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    //   updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    //   ...(geolocation !== undefined && { geolocation }),
+    // };
+
     const userData = {
       email,
       username,
       profileImage: profileImage || "",
+      plan: "free",
+      usage: {
+        vinylsCount: 0,
+        geminiIdentifications: {
+          month: "",
+          count: 0,
+        },
+      },
+      subscription: {
+        status: "none",
+        provider: null,
+        externalId: null,
+        currentPeriodEnd: null,
+      },
       createdAt: admin.firestore.FieldValue.serverTimestamp(),
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       ...(geolocation !== undefined && { geolocation }),
@@ -129,13 +152,24 @@ router.put("/me", async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const updateData = {
-      ...(username !== undefined && { username }),
-      ...(profileImage !== undefined && { profileImage }),
-      ...(avatar !== undefined && { avatar }),
-      ...(geolocation !== undefined && { geolocation }),
-      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-    };
+    // const updateData = {
+    //   ...(username !== undefined && { username }),
+    //   ...(profileImage !== undefined && { profileImage }),
+    //   ...(avatar !== undefined && { avatar }),
+    //   ...(geolocation !== undefined && { geolocation }),
+    //   updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    // };
+
+    const allowedFields = ["username", "profileImage", "avatar", "geolocation"];
+    const updateData = {};
+
+    for (const field of allowedFields) {
+      if (req.body[field] !== undefined) {
+        updateData[field] = req.body[field];
+      }
+    }
+
+    updateData.updatedAt = admin.firestore.FieldValue.serverTimestamp();
 
     await userRef.update(updateData);
 

@@ -1,0 +1,9 @@
+# Falsos positivos verificados el 28/11/2026:
+# claves de API web de Firebase (AIzaSy...), públicas por diseño.
+# Van en el cliente (google-services.json de Android y service worker de
+# Firebase Messaging). La seguridad se aplica mediante Firebase Security
+# Rules y restricciones de la clave en Google Cloud Console, no ocultándola.
+7586611f873df9356a67a0735bb2c74cf600e132:android/app/google-services.json:gcp-api-key:31
+7586611f873df9356a67a0735bb2c74cf600e132:android/app/google-services.json:gcp-api-key:60
+7586611f873df9356a67a0735bb2c74cf600e132:android/app/google-services.json:gcp-api-key:97
+7586611f873df9356a67a0735bb2c74cf600e132:src/service-workers/firebase-messaging-sw.js:gcp-api-key:9
