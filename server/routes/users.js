@@ -1,6 +1,10 @@
 const express = require("express");
 const router = express.Router();
 const admin = require("../firebase");
+const {
+  deleteUserFiles,
+  deleteUserVinyls,
+} = require("../services/accountCleanup");
 
 // GET - Obtain user data (requires authentication)
 router.get("/me", async (req, res) => {
@@ -196,6 +200,8 @@ router.delete("/me", async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
+    await deleteUserFiles(uid);
+    await deleteUserVinyls(uid);
     await userRef.delete();
     await admin.auth().deleteUser(uid);
 
