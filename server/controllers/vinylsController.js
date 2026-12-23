@@ -1,25 +1,47 @@
 const admin = require("../firebase");
 const db = admin.firestore();
 const { deleteCoverByUrl } = require("../services/accountCleanup");
+const {
+  reserveVinylSlot,
+  releaseVinylSlot,
+  LimitError,
+} = require("../services/usage");
 
 // Create vinyl
 exports.addVinyl = async (req, res) => {
-  try {
-    const uid = req.user?.uid;
-    if (!uid) {
-      return res.status(401).json({ error: "Not authorized" });
-    }
+  const uid = req.user?.uid;
+  if (!uid) {
+    return res.status(401).json({ error: "Not authorized" });
+  }
 
+  let reserved = false;
+  try {
     const cleanData = { ...req.body };
     delete cleanData.id;
     cleanData.uid = uid;
     cleanData.createdAt = admin.firestore.FieldValue.serverTimestamp();
     cleanData.updatedAt = admin.firestore.FieldValue.serverTimestamp();
 
+    await reserveVinylSlot(uid);
+    reserved = true;
+
     const ref = await db.collection("vinyls").add(cleanData);
 
     res.status(201).json({ id: ref.id, ...cleanData });
   } catch (error) {
+    if (reserved) {
+      try {
+        await releaseVinylSlot(uid);
+      } catch (e) {
+        console.error("[addVinyl] release failed");
+      }
+    }
+    if (error instanceof LimitError) {
+      const status =
+        error.code === "VINYL_LIMIT_REACHED" ? 403 :
+        error.code === "USER_NOT_FOUND" ? 404 : 500;
+      return res.status(status).json({ error: error.message, code: error.code });
+    }
     res.status(500).json({ error: "internal server error" });
   }
 };
@@ -132,6 +154,11 @@ exports.deleteVinyl = async (req, res) => {
     }
 
     await docRef.delete();
+        try {
+      await releaseVinylSlot(uid);
+    } catch (e) {
+      console.error("[deleteVinyl] release failed");
+    }
     if (vinyl.coverUrl) {
       try {
         await deleteCoverByUrl(vinyl.coverUrl, uid);
